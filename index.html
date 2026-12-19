@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraftConnect AI | Handmade, Connected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">✳</span> CraftConnect <em>AI</em></a>
+    <nav>
+      <a href="#marketplace">Marketplace</a><a href="#how">How it works</a><a href="#artisan">For Artisans</a>
+    </nav>
+    <a class="btn btn-small" href="#artisan">Start selling <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">TRADITION MEETS TECHNOLOGY</p>
+        <h1>Every handmade story deserves a <span>wider market.</span></h1>
+        <p class="hero-lead">A simple digital marketplace helping artisans turn handmade creations into beautiful product catalogs and connect directly with customers.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#marketplace">Explore crafts <span>→</span></a>
+          <a class="btn btn-outline" href="#artisan">I'm an artisan</a>
+        </div>
+        <div class="hero-note"><span class="note-dot"></span> Built for makers. Open to the world.</div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1100&q=85" alt="Artisan working on a handmade craft">
+        <div class="floating-card"><span class="spark">✦</span><div><b>AI Smart Catalog</b><small>From product photo to listing</small></div></div>
+        <div class="image-caption">Crafted by hand. Shared with the world.</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><b>01</b><span>AI-powered cataloging</span></div><div><b>02</b><span>Regional languages</span></div>
+      <div><b>03</b><span>Voice assistance</span></div><div><b>04</b><span>Direct market access</span></div>
+    </section>
+
+    <section class="section" id="marketplace">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE MAKERS' COLLECTION</p><h2>Find something <i>meaningful.</i></h2><p>Discover handmade pieces and the people behind them.</p></div>
+        <label class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search crafts or artisans..." /></label>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-category="All">All crafts</button>
+        <button class="filter" data-category="Textiles">Textiles</button>
+        <button class="filter" data-category="Pottery">Pottery</button>
+        <button class="filter" data-category="Jewellery">Jewellery</button>
+        <button class="filter" data-category="Home Decor">Home decor</button>
+        <button class="filter" data-category="Basketry">Basketry</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="ai-band" id="how">
+      <div class="ai-band-art"><img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?auto=format&fit=crop&w=900&q=85" alt="Handmade textile craft"></div>
+      <div><p class="eyebrow light">A LITTLE HELP FROM AI</p><h2>Less time typing.<br><i>More time creating.</i></h2><p>Take a picture of your craft. Our AI assistant can suggest a product title, description, category, tags and an indicative price for you to review.</p><a class="btn btn-light" href="#artisan">Try smart cataloging →</a></div>
+    </section>
+
+    <section class="section artisan-section" id="artisan">
+      <div class="section-heading">
+        <div><p class="eyebrow">ARTISAN STUDIO</p><h2>Your craft. Your <i>catalog.</i></h2><p>Upload a product photo and let AI prepare a first draft. You remain in control of every detail.</p></div>
+        <div class="language-control"><label for="language">Output language</label><select id="language"><option value="Tamil">தமிழ் (Tamil)</option><option value="English" selected>English</option><option value="Hindi">हिन्दी (Hindi)</option><option value="Telugu">తెలుగు (Telugu)</option><option value="Malayalam">മലയാളം (Malayalam)</option><option value="Kannada">ಕನ್ನಡ (Kannada)</option></select></div>
+      </div>
+
+      <div class="studio-grid">
+        <div class="upload-panel">
+          <div class="panel-title"><span class="step">01</span><div><b>Add your product photo</b><small>Choose a clear image of one handmade product.</small></div></div>
+          <label class="dropzone" id="dropzone" for="productImage">
+            <input type="file" id="productImage" accept="image/png,image/jpeg,image/webp" hidden>
+            <div id="uploadPlaceholder"><span class="upload-icon">＋</span><b>Click to upload an image</b><small>JPG, PNG or WEBP · Max 8 MB</small></div>
+            <img id="preview" alt="Product preview" hidden>
+          </label>
+          <label class="field-label" for="artisanNotes">Tell us about your product (optional)</label>
+          <textarea id="artisanNotes" rows="3" placeholder="Example: Handwoven cotton saree made in our village..."></textarea>
+          <div class="voice-row"><button class="btn btn-outline btn-small" id="voiceBtn" type="button">🎙 Speak details</button><span id="voiceStatus">Voice input works in supported browsers.</span></div>
+          <button class="btn generate-btn" id="generateBtn" type="button">✦ Generate smart catalog</button>
+          <p class="privacy-note">Your image is sent to the project backend for analysis. Do not upload personal or sensitive photos.</p>
+        </div>
+
+        <div class="result-panel">
+          <div class="panel-title"><span class="step">02</span><div><b>Review your AI catalog</b><small>Edit the suggestions before publishing.</small></div></div>
+          <div id="emptyResult" class="empty-result"><span>✧</span><b>Your catalog draft will appear here</b><small>Upload a product image and select Generate.</small></div>
+          <form id="catalogForm" class="catalog-form" hidden>
+            <label class="field-label">Product title<input id="title" required></label>
+            <label class="field-label">Category<input id="category" required></label>
+            <label class="field-label">Product description<textarea id="description" rows="4" required></textarea></label>
+            <label class="field-label">Suggested price (₹)<input id="price" type="number" min="1" required></label>
+            <label class="field-label">Tags<input id="tags" placeholder="handmade, cotton, traditional"></label>
+            <p class="price-warning">Price is an AI-assisted estimate, not a guaranteed market value. Confirm material, labour, costs and local demand before publishing.</p>
+            <button class="btn" type="submit">Save draft to this demo ↗</button>
+            <span id="saveStatus" class="status"></span>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="impact">
+      <p class="eyebrow light">OUR PURPOSE</p><h2>Keeping craft alive.<br><i>Opening new possibilities.</i></h2>
+      <p>Supporting digital inclusion, fairer market access and the next generation of traditional makers.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">✳</span> CraftConnect <em>AI</em></a><span>Made to connect makers and markets.</span><span>Student prototype · NOVATRIX</span></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
